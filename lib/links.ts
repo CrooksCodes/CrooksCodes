@@ -1,6 +1,7 @@
-// Everything shown on /links lives here. To add, remove or reorder a button,
-// edit the `links` array below; the page, its icons and its share preview all
-// read from this file.
+// Everything shown on /links lives here. To add, remove or reorder a social
+// button, edit the `links` array below; the page, its icons and its share
+// preview all read from this file. The portfolio call-to-action under the
+// list is `portfolio`.
 
 import type { LinkIcon } from "@/components/links/LinkIcons";
 
@@ -33,5 +34,11 @@ export const links: SocialLink[] = [
   { label: "LinkedIn",  handle: "jeremygcrooks",  href: "https://www.linkedin.com/in/jeremygcrooks", icon: "linkedin",  external: true },
   { label: "GitHub",    handle: "@CrooksJeremy",  href: "https://github.com/CrooksJeremy",           icon: "github",    external: true },
   { label: "Discord",   handle: "Say hi",         href: "https://crookscodes.com/discord",           icon: "discord",   external: true },
-  { label: "Portfolio", handle: "crookscodes.com", href: "/",                                        icon: "portfolio", external: false },
 ];
+
+/** Stand-alone button under the socials, pointing at the main site. */
+export const portfolio = {
+  label: "Go to full portfolio",
+  note: "crookscodes.com",
+  href: "/",
+};

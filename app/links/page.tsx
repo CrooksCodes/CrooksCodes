@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Grain } from "@/components/links/Grain";
 import { LinkIconGlyph } from "@/components/links/LinkIcons";
-import { links, profile } from "@/lib/links";
+import { links, portfolio, profile } from "@/lib/links";
 import "./links.css";
 
 const platformList = links
@@ -105,6 +105,15 @@ export default function LinksPage() {
           })}
         </ol>
       </nav>
+
+      <Link className="links-cta" href={portfolio.href}>
+        <span className="links-cta-icon">
+          <LinkIconGlyph name="portfolio" />
+        </span>
+        <span className="links-cta-label">{portfolio.label}</span>
+        <span className="links-cta-note">{portfolio.note}</span>
+        <span className="links-cta-arrow" aria-hidden="true">→</span>
+      </Link>
 
       <footer className="links-foot">
         <span>CrooksCodes<em>.</em>com</span>

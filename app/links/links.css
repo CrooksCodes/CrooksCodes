@@ -235,6 +235,76 @@
   .links-item:hover .links-item-arrow { color: var(--paper); transform: translate(3px, -3px); }
 }
 
+/* ─── Portfolio call-to-action ───────────────────── */
+/* the site's primary button: ink fill, mono uppercase label */
+.links-cta {
+  width: 100%;
+  max-width: var(--links-max);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: clamp(46px, 6.2dvh, 60px);
+  padding: 0 1.1rem 0 1rem;
+  margin-top: calc(-1 * clamp(2px, 0.8dvh, 12px));
+  background: var(--ink);
+  color: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  text-decoration: none;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.links-cta-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  color: inherit;
+}
+
+.links-cta-icon svg { width: 100%; height: 100%; }
+
+.links-cta-label {
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.links-cta-note {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.links-cta-arrow {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.links-cta:active { transform: scale(0.985); }
+
+.links-cta:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links-cta:hover { background: var(--accent); border-color: var(--accent); }
+  .links-cta:hover .links-cta-arrow { transform: translateX(4px); }
+}
+
 /* ─── Footer ─────────────────────────────────────── */
 .links-foot {
   display: flex;
@@ -261,6 +331,10 @@
   .links-item-handle { display: none; }
 }
 
+@media (max-width: 479px) {
+  .links-cta-note { display: none; }
+}
+
 @media (min-width: 640px) {
   .links-page { --links-max: 520px; }
   .links-item { padding: 0 1.25rem 0 1.1rem; gap: 1rem; }
@@ -271,5 +345,7 @@
   .links-item,
   .links-item-fill,
   .links-item-icon,
-  .links-item-arrow { transition: none; }
+  .links-item-arrow,
+  .links-cta,
+  .links-cta-arrow { transition: none; }
 }

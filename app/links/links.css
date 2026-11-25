@@ -17,6 +17,7 @@
   justify-content: center;
   gap: clamp(12px, 2dvh, 28px);
   padding: clamp(14px, 2.5dvh, 40px) 20px;
+  padding-top: calc(clamp(12px, 2dvh, 20px) + 36px + clamp(8px, 1.5dvh, 24px));
   cursor: auto; /* the home page hides the cursor for its custom pill; not here */
 }
 
@@ -235,73 +236,72 @@
   .links-item:hover .links-item-arrow { color: var(--paper); transform: translate(3px, -3px); }
 }
 
-/* ─── Portfolio call-to-action ───────────────────── */
-/* the site's primary button: ink fill, mono uppercase label */
-.links-cta {
-  width: 100%;
-  max-width: var(--links-max);
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
+/* ─── Top bar: wordmark + portfolio button ───────── */
+.links-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
   align-items: center;
-  gap: 0.8rem;
-  min-height: clamp(46px, 6.2dvh, 60px);
-  padding: 0 1.1rem 0 1rem;
-  margin-top: calc(-1 * clamp(2px, 0.8dvh, 12px));
-  background: var(--ink);
-  color: var(--paper);
-  border: 1.5px solid var(--ink);
-  border-radius: 12px;
-  text-decoration: none;
-  overflow: hidden;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.18s ease, border-color 0.18s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(12px, 2dvh, 20px) 20px;
 }
 
-.links-cta-icon {
+.links-wordmark {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.links-wordmark em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* gold pill, like the site's accent cursor pill */
+.links-cta {
   display: inline-flex;
-  width: 20px;
-  height: 20px;
-  color: inherit;
+  align-items: center;
+  gap: 0.6rem;
+  height: 36px;
+  padding: 0 16px;
+  background: var(--accent);
+  color: var(--paper);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.links-cta-icon svg { width: 100%; height: 100%; }
 
 .links-cta-label {
-  min-width: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.links-cta-note {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  opacity: 0.6;
-  white-space: nowrap;
 }
 
 .links-cta-arrow {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.links-cta:active { transform: scale(0.985); }
+.links-cta:active { transform: scale(0.97); }
 
 .links-cta:focus-visible {
-  outline: 1.5px solid var(--accent);
+  outline: 1.5px solid var(--ink);
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .links-cta:hover { background: var(--accent); border-color: var(--accent); }
+  .links-cta:hover { background: var(--ink); border-color: var(--ink); }
   .links-cta:hover .links-cta-arrow { transform: translateX(4px); }
 }
 
@@ -332,7 +332,8 @@
 }
 
 @media (max-width: 479px) {
-  .links-cta-note { display: none; }
+  .links-wordmark { display: none; }
+  .links-top { justify-content: center; }
 }
 
 @media (min-width: 640px) {

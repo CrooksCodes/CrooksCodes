@@ -42,6 +42,16 @@ export default function LinksPage() {
     <main className="links-page">
       <Grain />
 
+      <div className="links-top">
+        <span className="links-wordmark">
+          CrooksCodes<em>.</em>com
+        </span>
+        <Link className="links-cta" href={portfolio.href}>
+          <span className="links-cta-label">{portfolio.label}</span>
+          <span className="links-cta-arrow" aria-hidden="true">→</span>
+        </Link>
+      </div>
+
       <header className="links-head">
         <div className="links-avatar">
           {profile.photo ? (
@@ -106,18 +116,9 @@ export default function LinksPage() {
         </ol>
       </nav>
 
-      <Link className="links-cta" href={portfolio.href}>
-        <span className="links-cta-icon">
-          <LinkIconGlyph name="portfolio" />
-        </span>
-        <span className="links-cta-label">{portfolio.label}</span>
-        <span className="links-cta-note">{portfolio.note}</span>
-        <span className="links-cta-arrow" aria-hidden="true">→</span>
-      </Link>
-
       <footer className="links-foot">
-        <span>CrooksCodes<em>.</em>com</span>
-        <span>© {new Date().getFullYear()}</span>
+        <span>© {new Date().getFullYear()} Jeremy Crooks</span>
+        <span>Halifax, NS</span>
       </footer>
     </main>
   );

@@ -1,7 +1,7 @@
 // Everything shown on /links lives here. To add, remove or reorder a social
 // button, edit the `links` array below; the page, its icons and its share
-// preview all read from this file. The portfolio button in the top bar is
-// `portfolio`.
+// preview all read from this file. The gold portfolio button under the bio
+// is `portfolio`.
 
 import type { LinkIcon } from "@/components/links/LinkIcons";
 
@@ -36,7 +36,7 @@ export const links: SocialLink[] = [
   { label: "Discord",   handle: "Say hi",         href: "https://crookscodes.com/discord",           icon: "discord",   external: true },
 ];
 
-/** Gold button in the top bar, pointing at the main site. */
+/** Gold button under the bio, pointing at the main site. */
 export const portfolio = {
   label: "Go to full portfolio",
   href: "/",

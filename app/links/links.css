@@ -17,7 +17,6 @@
   justify-content: center;
   gap: clamp(12px, 2dvh, 28px);
   padding: clamp(14px, 2.5dvh, 40px) 20px;
-  padding-top: calc(clamp(12px, 2dvh, 20px) + 36px + clamp(8px, 1.5dvh, 24px));
   cursor: auto; /* the home page hides the cursor for its custom pill; not here */
 }
 
@@ -236,38 +235,15 @@
   .links-item:hover .links-item-arrow { color: var(--paper); transform: translate(3px, -3px); }
 }
 
-/* ─── Top bar: wordmark + portfolio button ───────── */
-.links-top {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(12px, 2dvh, 20px) 20px;
-}
-
-.links-wordmark {
-  font-family: var(--font-display);
-  font-size: 18px;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-}
-
-.links-wordmark em {
-  font-style: normal;
-  color: var(--accent);
-}
-
+/* ─── Portfolio button (under the bio) ───────────── */
 /* gold pill, like the site's accent cursor pill */
 .links-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  height: 36px;
-  padding: 0 16px;
+  height: clamp(34px, 5dvh, 40px);
+  padding: 0 18px;
+  margin-top: clamp(2px, 0.8dvh, 8px);
   background: var(--accent);
   color: var(--paper);
   border: 1.5px solid var(--accent);
@@ -329,11 +305,6 @@
 
 @media (max-width: 359px) {
   .links-item-handle { display: none; }
-}
-
-@media (max-width: 479px) {
-  .links-wordmark { display: none; }
-  .links-top { justify-content: center; }
 }
 
 @media (min-width: 640px) {

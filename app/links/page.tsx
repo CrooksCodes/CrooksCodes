@@ -42,16 +42,6 @@ export default function LinksPage() {
     <main className="links-page">
       <Grain />
 
-      <div className="links-top">
-        <span className="links-wordmark">
-          CrooksCodes<em>.</em>com
-        </span>
-        <Link className="links-cta" href={portfolio.href}>
-          <span className="links-cta-label">{portfolio.label}</span>
-          <span className="links-cta-arrow" aria-hidden="true">→</span>
-        </Link>
-      </div>
-
       <header className="links-head">
         <div className="links-avatar">
           {profile.photo ? (
@@ -72,6 +62,10 @@ export default function LinksPage() {
         <p className="links-kicker">{profile.handle}</p>
         <h1 className="links-name">{profile.name}</h1>
         <p className="links-bio">{profile.bio}</p>
+        <Link className="links-cta" href={portfolio.href}>
+          <span className="links-cta-label">{portfolio.label}</span>
+          <span className="links-cta-arrow" aria-hidden="true">→</span>
+        </Link>
       </header>
 
       <nav className="links-nav" aria-label="Social links">

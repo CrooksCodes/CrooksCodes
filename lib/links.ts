@@ -30,10 +30,10 @@ export const links: SocialLink[] = [
   { label: "TikTok",    handle: "@crookscodes",   href: "https://www.tiktok.com/@crookscodes",       icon: "tiktok",    external: true },
   { label: "Instagram", handle: "@crookscodes",   href: "https://www.instagram.com/crookscodes",     icon: "instagram", external: true },
   { label: "YouTube",   handle: "@crookscodes",   href: "https://www.youtube.com/@crookscodes",      icon: "youtube",   external: true },
-  { label: "X",         handle: "@crookscodes",   href: "https://x.com/crookscodes",                 icon: "x",         external: true },
   { label: "LinkedIn",  handle: "jeremygcrooks",  href: "https://www.linkedin.com/in/jeremygcrooks", icon: "linkedin",  external: true },
   { label: "GitHub",    handle: "@CrooksJeremy",  href: "https://github.com/CrooksJeremy",           icon: "github",    external: true },
   { label: "Discord",   handle: "Say hi",         href: "https://crookscodes.com/discord",           icon: "discord",   external: true },
+  { label: "X",         handle: "@crookscodes",   href: "https://x.com/crookscodes",                 icon: "x",         external: true },
 ];
 
 /** Gold button under the bio, pointing at the main site. */
